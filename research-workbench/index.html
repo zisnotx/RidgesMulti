@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Workbench</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Research Workbench</h1>
+                <p>Multi-Tool Analytical Platform</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="tool-btn active" data-tool="arithmetic">
+                    <span class="icon">🧮</span>
+                    <span class="label">Arithmetic</span>
+                </button>
+                <button class="tool-btn" data-tool="logarithm">
+                    <span class="icon">📊</span>
+                    <span class="label">Logarithm</span>
+                </button>
+                <button class="tool-btn" data-tool="factorization">
+                    <span class="icon">🔢</span>
+                    <span class="label">Factorization</span>
+                </button>
+                <button class="tool-btn" data-tool="trigonometry">
+                    <span class="icon">📐</span>
+                    <span class="label">Trigonometry</span>
+                </button>
+                <button class="tool-btn" data-tool="graph">
+                    <span class="icon">📈</span>
+                    <span class="label">Graph Plotter</span>
+                </button>
+                <button class="tool-btn" data-tool="text">
+                    <span class="icon">📝</span>
+                    <span class="label">Text Analyzer</span>
+                </button>
+            </nav>
+                <div class="sidebar-footer">
+                    <button id="clear-history" class="clear-btn">
+                        <span class="icon">🗑️</span>
+                        <span class="label">Clear History</span>
+                    </button>
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tool Header -->
+            <header class="tool-header">
+                <h2 id="current-tool-title">Arithmetic Calculator</h2>
+                <p id="current-tool-desc">Perform basic arithmetic operations including addition, subtraction, multiplication, division, exponentiation, and modulo.</p>
+            </header>
+            
+            <!-- Tool Content -->
+            <div class="tool-content">
+                <!-- Arithmetic Tool -->
+                <div class="tool-panel active" id="tool-arithmetic">
+                    <div class="input-group">
+                        <label for="arithmetic-input">Enter Expression</label>
+                        <input type="text" id="arithmetic-input" placeholder="e.g., 4*(3+2)" autocomplete="off">
+                    </div>
+                    <div class="operations">
+                        <button class="op-btn" data-op="add">+</button>
+                        <button class="op-btn" data-op="subtract">-</button>
+                        <button class="op-btn" data-op="multiply">×</button>
+                        <button="multiply">÷</button>
+                        <button class="op-btn" data-op="power">^</button>
+                        <button class="op-btn" data-op="modulo">%</button>
+                    </div>
+                    <div class="result-container">
+                        <div class="result-label">Result</div>
+                        <div class="result-value" id="arithmetic-result">-</div>
+                    </div>
+                </div>
+                
+                <!-- Logarithm Tool -->
+                <div class="tool-panel" id="tool-logarithm">
+                    <div class="input-group">
+                        <label for="log-input">Enter Value</label>
+                        <input type="number" id="log-input" placeholder="e.g., 100" step="0.001">
+                    </div>
+                    <div class="log-options">
+                        <label>
+                        <input type="radio" name="log-base" value="10" checked>
+                        <span class="label-text">log<sub>10</sub> (Common)</span>
+                        </label>
+                        <label>
+                        <input type="radio" name="log-base" value="e">
+                        <span class="label-text">ln (Natural)</span>
+                        </label>
+                        <label>
+                        <label>
+                        <input type="radio" name="log-base" value="custom">
+                        <span class="label-text">log<sub>custom</sub></span>
+                        <input type="number" id="log-custom-base" placeholder="Base" step="0.001">\n                    </div>
+                    <div class="result-container">
+                        <div class="result-label">Result</div>
+                        <div class="result-value" id="log-result">-</div>
+                    </div>
+                </div>
+                
+                <!-- Factorization Tool -->
+                <div class="tool-panel" id="tool-factorization">\n                    <div class="input-group">
+                        <label for="factor-input">Enter Number</label>
+                        <input type="number" id="factor-input" placeholder="e.g., 60">
+                    </div>
+                    <div class="factor-options">
+                        <button class="factor-btn" data-func="prime">Prime Factorization</button>
+                        <button class="factor-btn" data-func="gcd">GCD</button>
+                        <button class="factor-btn" data-func="lcm">LCM</button>
+                    </div>
+                    <div class="result-container">
+                        <div class="result-label">Result</div>
+                        <div class="result-value" id="factor-result">-</div>
+                    </div>
+                </div>
+                
+                <!-- Trigonometry Tool -->
+                <div class="tool-panel" id="tool-trigonometry">
+                    <div class="input-group">
+                        <label for="trig-input">Enter Angle</label>
+                        <input type="number" id="trig-input" placeholder="e.g., 30" step="0.001">
+                    </div>
+                    <div class="trig-options">
+                        <div class="angle-mode">
+                            <label>
+                            <input type="radio" name="trig-mode" value="radians" checked>
+                            <span class="mode-text">Radians</span>
+                            </label>
+                            <label>
+                            <input type="radio" name="trig-mode" value="degrees">
+                            <span class="mode-text">Degrees</span>
+                            </label>
+                        </div>
+                        <div class="trig-buttons">
+                            <button class="trig-btn" data-func="sin">sin</button>
+                            <button class="trig-btn" data-func="cos">cos</button>
+                            <button class="trig-btn" data-func="tan">tan</button>
+                            <button class="trig-btn" data-func="asin">arcsin</button>
+                            <button class="trig-btn" data-func="acos">arccos</button>
+                            <button class="trig-btn" data-func="atan">arctan</button>
+                        </div>
+                    </div>
+                    <div class="result-container">
+                        <div class="result-label">Result</div>
+                        <div class="result-value" id="trig-result">-</div>
+                    </div>
+                </div>
+                
+                <!-- Graph Tool -->
+                <div class="tool-panel" id="tool-graph">
+                    <div class="input-group">
+                        <label for="graph-input">Enter Function</label>
+                        <input type="text" id="graph-input" placeholder="e.g., sin(x) or x^2" autocomplete="off">
+                    </div>
+                    <div class="graph-controls">
+                        <div class="graph-options">
+                            <label class="option-label">
+                            <input type="radio" name="graph-type" value="line" checked>
+                            <span class="option-text">Line</span>
+                            </label>
+                            <label>
+                            <input type="radio" name="graph-type" value="scatter">
+                            <span class="option-text">Scatter</span>
+                            </label>
+                        </div>
+                        <div class="graph-range">
+                            <label>Range:</label>
+                            <input type="number" id="graph-min" placeholder="Min" value="-10" step="1">
+                            <span>to</span>
+                            <input type="input" id="graph-max" placeholder="Max" value="10" step="1">
+                            <label>
+                            <input type="checkbox" id="graph-auto-scale">
+                            <span class="option-text">Auto-scale</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="graph-container">
+                        <canvas id="graph-canvas" width="600" height="400"></canvas>
+                    </div>
+                    <div class="graph-info">
+                        <div class="function-display">
+                            <span class="function-label">Function:</span>
+                            <span class="function-value" id="graph-function">sin(x)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Text Tool -->
+                <div class="tool-panel" id="tool-text">
+                    <div class="input-group">
+                        <label for="text-input">Enter Text</label>
+                        <textarea id="text-input" rows="8" placeholder="Enter your text here..." spellcheck="false"></textarea>
+                    </div>
+                    <div class="text-options">
+                        <div class="text-statistics">
+                            <div class="stat-item">
+                                <span class="stat-label">Words:</span>
+                                <span class="stat-value" id="text-words">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Characters:</span>
+                                <span class="stat-value" id="text-chars">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Sentences:</span>
+                                <span="stat-value" id="text-sentences">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Paragraphs:</span>
+                                <span class="stat-value" id="text-paragraphs">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Reading Time:</span>
+                                <span class="stat-value" id="text-reading-time">0 min</span>
+                            </div>
+                        </div>
+                        <div class="text-keywords">
+                            <div class="keyword-item">
+                                <span class="keyword-label">Top Keywords:</span>
+                                <span class="keyword-value" id="text-keywords">-</span>
+                            </div>
+                            <div class="keyword-item">
+                                <span class="keyword-label">Unique Words:</span>
+                                <span class="keyword-value" id="text-unique">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- History Panel -->
+            <div class="history-panel">
+                <div class="history-header">
+                    <h3>History</h3>
+                </div>
+                <div class="history-content" id="history-content">
+                    <div class="history-item">
+                        <span class="history-time">Now</span>
+                        <span class="history-expression">4*(3+2)</span>
+                                <span class="history-result">= 20</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
+
